@@ -8,14 +8,14 @@
 [![Built with Astro](https://img.shields.io/badge/Built__with-Astro-ff5d01?style=flat-square&logo=astro)](https://astro.build)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind__CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 
-Free online validator for the [Open Data Contract Standard (ODCS)](https://bitol-io.github.io/open-data-contract-standard/v3.1.0/). Paste a YAML or JSON data contract and get instant schema validation with clear error paths.
+Free online validator for the [Open Data Contract Standard (ODCS)](https://bitol-io.github.io/open-data-contract-standard/v3.2.0/). Paste a YAML or JSON data contract and get instant schema validation with clear error paths.
 
 **Live site:** [https://odcs-validator.com/](https://odcs-validator.com/)
 
 ## Features
 
 - Validates ODCS contracts in **YAML** or **JSON**
-- Supports **v3.1.0**, v3.0.x, and v2.2.x (via `apiVersion`)
+- Supports **v3.2.0**, v3.1.0, v3.0.x, and v2.2.x (via `apiVersion`)
 - Runs entirely in the browser — your contract is never sent to a server
 - Built-in example contracts to try
 

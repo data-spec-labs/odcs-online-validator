@@ -4,6 +4,7 @@
 import Ajv2019 from 'ajv/dist/2019';
 import addFormats from 'ajv-formats';
 
+import schemaV320 from '../schemas/v3.2.0.json';
 import schemaV310 from '../schemas/v3.1.0.json';
 import schemaV302 from '../schemas/v3.0.2.json';
 import schemaV300 from '../schemas/v3.0.0.json';
@@ -26,6 +27,7 @@ export interface ValidationResult {
 // Map apiVersion strings to their bundled schema.
 // For versions not in the map we fall back to the closest known schema.
 const SCHEMA_MAP: Record<string, unknown> = {
+  'v3.2.0': schemaV320,
   'v3.1.0': schemaV310,
   'v3.0.2': schemaV302,
   'v3.0.1': schemaV302,   // closest available
@@ -35,7 +37,7 @@ const SCHEMA_MAP: Record<string, unknown> = {
   'v2.2.0': schemaV222,
 };
 
-const LATEST_VERSION = 'v3.1.0';
+const LATEST_VERSION = 'v3.2.0';
 
 function resolveSchema(apiVersion: string | undefined): {
   schema: unknown;

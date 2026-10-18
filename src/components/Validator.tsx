@@ -6,7 +6,7 @@ import ContractEditor, { type ContractEditorHandle } from './ContractEditor';
 
 // ── Example contracts ──────────────────────────────────────────────────────
 
-const EXAMPLE_MINIMAL = `apiVersion: v3.1.0
+const EXAMPLE_MINIMAL = `apiVersion: v3.2.0
 kind: DataContract
 id: 53581432-6c55-4ba2-a65f-72344a91553a
 name: orders_v1
@@ -19,7 +19,7 @@ description:
   limitations: No PII included.
 `;
 
-const EXAMPLE_FULL = `apiVersion: v3.1.0
+const EXAMPLE_FULL = `apiVersion: v3.2.0
 kind: DataContract
 id: 7a1b2c3d-4e5f-6789-abcd-ef0123456789
 name: payments_v2
@@ -27,6 +27,11 @@ version: 2.1.0
 status: active
 domain: finance
 tenant: ClimateQuantumInc
+
+context:
+  instructions: Treat amounts as settlement currency. Do not infer a currency when it is missing.
+  constraints:
+    - constraint: Do not use this contract to reconstruct cardholder identity.
 
 description:
   purpose: Views built on top of the seller payment tables.
@@ -77,6 +82,11 @@ schema:
         required: true
         description: ISO 4217 currency code
         classification: public
+        enum:
+          - value: USD
+            label: US Dollar
+          - value: EUR
+            label: Euro
     quality:
       - metric: rowCount
         mustBeGreaterThan: 1000
@@ -125,9 +135,9 @@ tags:
 contractCreatedTs: "2024-09-17T11:58:08Z"
 `;
 
-const EXAMPLE_INVALID = `apiVersion: v3.1.0
+const EXAMPLE_INVALID = `apiVersion: v3.2.0
 kind: DataContract
-# Missing required fields: id, version, status
+# Missing required fields: id, version
 name: broken_contract
 unknownTopLevelField: this will fail strict validation
 `;
@@ -285,7 +295,7 @@ export default function Validator() {
               value={input}
               onChange={setInput}
               format={editorFormat}
-              placeholder={`Paste your ODCS contract here…\n\napiVersion: v3.1.0\nkind: DataContract\nid: your-uuid\nversion: 1.0.0\nstatus: active`}
+              placeholder={`Paste your ODCS contract here…\n\napiVersion: v3.2.0\nkind: DataContract\nid: your-uuid\nversion: 1.0.0\nstatus: active`}
               className="h-full"
             />
           </div>
