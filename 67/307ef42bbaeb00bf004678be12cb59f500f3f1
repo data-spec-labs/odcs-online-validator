@@ -1,0 +1,49 @@
+src/pages/index.astro
+  s_8f44a12c93100f::t_61a96b52d14841 193
+  s_8f44a12c93100f::t_b9f902cf12749e 98,100-104
+  s_8f44a12c93100f::t_af156f761db13c 144
+  s_8f44a12c93100f::t_eef42f58d13d66 85
+  s_8f44a12c93100f::t_acf37a3b91e824 66
+  s_8f44a12c93100f::t_35f558b1fe0238 164
+  s_8f44a12c93100f::t_e2beb1e64d70f6 160
+  s_8f44a12c93100f::t_21c3892e634fa5 168
+src/layouts/Base.astro
+  s_8f44a12c93100f::t_4f97164827880a 10
+  s_8f44a12c93100f::t_8eb7a067f78c81 26
+  s_8f44a12c93100f::t_e3cc033b4a6d1e 81
+  s_8f44a12c93100f::t_8a51d83e613d1d 89
+  s_8f44a12c93100f::t_b28451a658ee3d 97
+  s_8f44a12c93100f::t_8b18b0b846a761 49
+README.md
+  s_8f44a12c93100f::t_d292f88d049e7a 11
+  s_8f44a12c93100f::t_4c9ef29ed7a320 18
+.astro-indexnow-cache.json
+  s_8f44a12c93100f::t_ea651a14794a98 1
+src/lib/validate.ts
+  s_8f44a12c93100f::t_0be3bd40576701 30
+  s_8f44a12c93100f::t_035a867bbf35de 40
+  s_8f44a12c93100f::t_3e41e660852e25 7
+src/components/Validator.tsx
+  s_8f44a12c93100f::t_78fe17391861de 138,140
+  s_8f44a12c93100f::t_f305a41b49b617 298
+  s_8f44a12c93100f::t_7f1b39afe152de 85-89
+  s_8f44a12c93100f::t_1965398609ddfb 9
+  s_8f44a12c93100f::t_d09f76a892bd90 22,31-34
+  s_8f44a12c93100f::t_5452a5544bf681 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "67307ef42bbaeb00bf004678be12cb59f500f3f1",
+  "prompts": {},
+  "sessions": {
+    "s_8f44a12c93100f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "8777bb47-1316-4003-bd73-595c97516f99",
+        "model": "auto-smart"
+      },
+      "human_author": "Rajat Goel <rajatgl17@gmail.com>"
+    }
+  }
+}
