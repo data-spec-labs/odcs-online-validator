@@ -1,0 +1,32 @@
+src/components/editor/EditorLayout.tsx
+  s_1d72f579c5f1ae::t_92311d2421b473 137-141
+  s_1d72f579c5f1ae::t_5a2fdc020660b7 1,4
+  s_1d72f579c5f1ae::t_16c48b2817a5e8 50-53,60-61,64-68
+  s_1d72f579c5f1ae::t_65db4d3898f9d5 181-191
+  s_1d72f579c5f1ae::t_be4aa9036413f0 69
+src/components/ResizeHandle.tsx
+  s_1d72f579c5f1ae::t_27ae2773d3c223 1-76
+src/components/ValidateView.tsx
+  s_1d72f579c5f1ae::t_274a716aff864f 1,6,10-16
+  s_1d72f579c5f1ae::t_773daeb7ce1fbc 113
+  s_1d72f579c5f1ae::t_8e924cd0c468f0 59-61,65-67,69,105-112
+  s_1d72f579c5f1ae::t_c55807c85ab8b1 68,70,117
+  s_1d72f579c5f1ae::t_382a112b760c3d 17
+  s_1d72f579c5f1ae::t_0af231e495fa18 114-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "736da359c86e76358ff3c58c2be722915685a353",
+  "prompts": {},
+  "sessions": {
+    "s_1d72f579c5f1ae": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c32b1eb2-c3e8-4908-8bfc-555891b14c43",
+        "model": "auto-smart"
+      },
+      "human_author": "Rajat Goel <rajatgl17@gmail.com>"
+    }
+  }
+}
