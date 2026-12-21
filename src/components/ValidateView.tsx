@@ -68,7 +68,7 @@ export default function ValidateView() {
       className="grid grid-cols-1 md:grid-cols-[var(--contract-pct)_auto_minmax(0,1fr)] gap-3 md:gap-0 flex-1 min-h-0 md:items-stretch h-full"
     >
       <div className="flex flex-col gap-2 min-h-0 min-w-0 md:h-full">
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 min-h-6 shrink-0">
           <span className="text-sm font-semibold text-slate-700">Your Contract</span>
           {badgeFormat !== 'unknown' && (
             <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
@@ -85,6 +85,9 @@ export default function ValidateView() {
               Fix whitespace
             </button>
           )}
+          <span className="ml-auto text-[11px] text-slate-400 hidden md:inline">
+            Auto-validates · Cmd/Ctrl+Enter
+          </span>
         </div>
         <div className={`relative flex-1 min-h-0 ${panelHeight}`}>
           <ContractEditor
@@ -98,9 +101,6 @@ export default function ValidateView() {
             className="h-full"
           />
         </div>
-        <p className="text-[11px] text-slate-400 shrink-0 hidden md:block">
-          Auto-validates · Cmd/Ctrl+Enter
-        </p>
       </div>
       <ResizeHandle
         label="Resize contract editor width"
@@ -115,7 +115,9 @@ export default function ValidateView() {
         onStep={(dir) => setContractPct((pct) => clampPct(pct + dir * 2))}
       />
       <div className="flex flex-col gap-2 min-h-0 min-w-0 md:h-full">
-        <span className="text-sm font-semibold text-slate-700 shrink-0">Validation Results</span>
+        <div className="flex items-center min-h-6 shrink-0">
+          <span className="text-sm font-semibold text-slate-700">Validation Results</span>
+        </div>
         <div className={`flex-1 min-h-0 ${panelHeight}`}>
           <ResultsPanel state={uiState} onFixYamlWhitespace={handleFixYamlWhitespace} />
         </div>
