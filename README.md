@@ -16,7 +16,9 @@ Free online validator for the [Open Data Contract Standard (ODCS)](https://bitol
 
 - Validates ODCS contracts in **YAML** or **JSON**
 - Supports **v3.2.0**, v3.1.0, v3.0.x, and v2.2.x (via `apiVersion`)
-- Runs entirely in the browser — your contract is never sent to a server
+- Visual editor for ODCS v3 sections (fundamentals, schema, quality, servers, team, SLA, and more)
+- Read-only preview with schema tables and a relationship diagram
+- Runs entirely in the browser — your contract is never uploaded
 - Built-in example contracts to try
 
 ## Local development

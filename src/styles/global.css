@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+html[data-header-hidden="true"] #site-header {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  html[data-header-hidden="true"] #validator {
+    min-height: 100dvh;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  [data-print-root],
+  [data-print-root] * {
+    visibility: visible;
+  }
+  [data-print-root] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

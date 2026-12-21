@@ -1,18 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Validator from '../components/Validator';
+import ContractWorkbench from '../components/ContractWorkbench';
+import { FAQ_ITEMS } from '../data/faq';
 import '../styles/global.css';
 ---
 
 <Base>
   <!-- ── Header ────────────────────────────────────────────────────── -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-4 lg:py-5 flex items-center justify-between gap-4 min-h-[4rem] lg:min-h-[5rem]">
+  <header id="site-header" class="bg-white border-b border-slate-200">
+    <div class="w-full px-4 sm:px-6 py-4 lg:py-5 flex items-center justify-between gap-4 min-h-[4rem] lg:min-h-[5rem]">
       <div class="flex items-center gap-3.5 min-w-0">
         <img src="/dsl_logo.png" alt="Data Spec Labs" class="h-11 lg:h-14 w-auto shrink-0" width="250" height="125" />
         <div class="min-w-0">
           <h1 class="font-bold text-slate-900 text-base lg:text-lg leading-snug truncate">ODCS Validator</h1>
-          <p class="hidden lg:block text-sm text-slate-500 leading-snug mt-0.5 truncate">Paste YAML or JSON • In-browser • No data leaves your machine</p>
+          <p class="hidden lg:block text-sm text-slate-500 leading-snug mt-0.5 truncate">Validate, edit, and preview ODCS contracts in your browser</p>
         </div>
       </div>
       <nav class="flex items-center gap-2 shrink-0" aria-label="Related tools">
@@ -60,7 +61,7 @@ import '../styles/global.css';
     <!-- Mobile-only intro (desktop: tagline is in header) -->
     <section class="lg:hidden px-4 sm:px-6 pt-5 pb-2">
       <p class="text-sm text-slate-600 leading-snug">
-        Validate Open Data Contract Standard contracts instantly. Paste YAML or JSON below.
+        Validate, visually edit, and preview Open Data Contract Standard contracts. Everything stays in your browser.
       </p>
       <div class="mt-2 flex flex-wrap gap-1.5">
         {['v3.2.0', 'v3.1.0', 'v3.0.2', 'v2.2.2'].map((v) => (
@@ -72,8 +73,8 @@ import '../styles/global.css';
     </section>
 
     <!-- ── Validator ─────────────────────────────────────────────────── -->
-    <section id="validator" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 lg:py-3 lg:min-h-[calc(100dvh-5rem)] lg:flex lg:flex-col">
-      <Validator client:load />
+    <section id="validator" class="w-full px-4 sm:px-6 py-4 lg:py-3 lg:min-h-[calc(100dvh-5rem)] lg:flex lg:flex-col">
+      <ContractWorkbench client:load />
     </section>
 
     <!-- ── Supported versions ────────────────────────────────────────── -->
@@ -134,40 +135,7 @@ import '../styles/global.css';
     <section id="faq" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
       <h2 class="text-2xl font-bold text-slate-900 mb-8">Frequently asked questions</h2>
       <div class="space-y-4">
-        {[
-          {
-            q: 'What is the Open Data Contract Standard (ODCS)?',
-            a: 'ODCS is an open specification (Apache 2.0 license) maintained by the Bitol / LF AI & Data Foundation. It defines a machine-readable YAML or JSON format for formalising the agreement between data producers and consumers — covering schema, quality rules, SLA, team ownership, IAM roles, pricing, and server infrastructure.'
-          },
-          {
-            q: 'What ODCS versions does this validator support?',
-            a: 'v3.2.0 (latest), v3.1.0, v3.0.2, v3.0.1, v3.0.0, and v2.2.2/v2.2.1/v2.2.0 (legacy). The validator reads the apiVersion field from your contract and automatically selects the matching bundled JSON Schema.'
-          },
-          {
-            q: 'Why does my contract fail with "additional properties" errors?',
-            a: 'ODCS v3.1.0 introduced strict JSON Schema validation — additionalProperties: false at the root level and most nested objects. Any field not defined in the standard will be rejected. Move custom fields into a customProperties array. For example: customProperties: [{property: myField, value: myValue}].'
-          },
-          {
-            q: 'Can I use JSON instead of YAML for my ODCS contract?',
-            a: 'Yes — ODCS supports both formats equally. The validator auto-detects JSON or YAML. JSON is useful for programmatic generation or API transport; YAML is the more popular choice for human-authored contracts.'
-          },
-          {
-            q: 'Is my contract data sent to a server?',
-            a: 'No. All validation runs entirely in your browser. The ODCS JSON Schemas are bundled with the page. Your contract text never leaves your machine and no data is stored or logged.'
-          },
-          {
-            q: 'The validator shows a version warning. What does that mean?',
-            a: 'If your contract\'s apiVersion is not in the supported list (or is missing), the validator falls back to the latest schema (v3.2.0) and shows a soft warning. Your contract is still validated — the warning just informs you that an exact schema match was not found.'
-          },
-          {
-            q: 'What is the difference between apiVersion and version in ODCS?',
-            a: 'apiVersion is the ODCS standard version — it identifies which version of the specification your contract follows (e.g. v3.2.0). version is the contract\'s own semver version, tracking how the contract itself has changed over time (e.g. 1.3.0). They are completely independent fields.'
-          },
-          {
-            q: 'Where can I learn more about writing ODCS contracts?',
-            a: 'The official documentation is at https://bitol-io.github.io/open-data-contract-standard/v3.2.0/. The specification is split into sections for Fundamentals, Schema, References, Data Quality, SLA, Servers, Team, Roles, Support, Pricing, and Custom Properties. The GitHub repository at https://github.com/bitol-io/open-data-contract-standard also has many example contracts.'
-          },
-        ].map(({ q, a }) => (
+        {FAQ_ITEMS.map(({ q, a }) => (
           <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
             <summary class="flex items-center justify-between px-5 py-4 cursor-pointer font-semibold text-slate-800 hover:bg-slate-50 transition-colors list-none">
               <span>{q}</span>
@@ -184,19 +152,19 @@ import '../styles/global.css';
   </main>
 
   <!-- ── Footer ───────────────────────────────────────────────────── -->
-  <footer class="border-t border-slate-200 bg-white py-4 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 text-xs text-slate-500">
+  <footer class="border-t border-slate-200 bg-white py-4 px-4 sm:px-6">
+    <div class="w-full flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 text-xs text-slate-500">
       <span>© {new Date().getFullYear()} ODCS Validator</span>
       <nav class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdzjtAvESFGdLmRt-SspnoWxkIB5At9A0Pwwz5puzlz7o_3Vg/viewform?usp=sharing&ouid=115282285531220758681" target="_blank" rel="noopener" class="hover:text-indigo-600 transition-colors">Feedback</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdzjtAvESFGdLmRt-SspnoWxkIB5At9A0Pwwz5puzlz7o_3Vg/viewform?usp=sharing&ouid=115282285531220758681" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition-colors">Feedback</a>
         <span class="text-slate-300" aria-hidden="true">·</span>
-        <a href="https://bitol-io.github.io/open-data-contract-standard/v3.2.0/" target="_blank" rel="noopener" class="hover:text-indigo-600 transition-colors">ODCS Spec</a>
+        <a href="https://bitol-io.github.io/open-data-contract-standard/v3.2.0/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition-colors">ODCS Spec</a>
         <span class="text-slate-300" aria-hidden="true">·</span>
-        <a href="https://github.com/data-spec-labs/odcs-java-sdk" target="_blank" rel="noopener" class="hover:text-indigo-600 transition-colors">ODCS Java SDK</a>
+        <a href="https://github.com/data-spec-labs/odcs-java-sdk" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition-colors">ODCS Java SDK</a>
         <span class="text-slate-300" aria-hidden="true">·</span>
-        <a href="https://github.com/data-spec-labs/odcs-online-validator" target="_blank" rel="noopener" class="hover:text-indigo-600 transition-colors">GitHub</a>
+        <a href="https://github.com/data-spec-labs/odcs-online-validator" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition-colors">GitHub</a>
         <span class="text-slate-300" aria-hidden="true">·</span>
-        <a href="https://github.com/data-spec-labs/odcs-online-validator/blob/main/LICENSE" target="_blank" rel="noopener" class="hover:text-indigo-600 transition-colors">Apache 2.0</a>
+        <a href="https://github.com/data-spec-labs/odcs-online-validator/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition-colors">Apache 2.0</a>
       </nav>
     </div>
   </footer>

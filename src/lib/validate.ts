@@ -3,18 +3,18 @@
 // and the default Ajv class does not load that meta-schema, causing a runtime error.
 import Ajv2019 from 'ajv/dist/2019';
 import addFormats from 'ajv-formats';
-
-import schemaV320 from '../schemas/v3.2.0.json';
-import schemaV310 from '../schemas/v3.1.0.json';
-import schemaV302 from '../schemas/v3.0.2.json';
-import schemaV300 from '../schemas/v3.0.0.json';
-import schemaV222 from '../schemas/v2.2.2.json';
+import type { Pointer } from './pointer';
+import { resolveSchema } from './schemaBundle';
 
 export interface ValidationError {
   path: string;
   message: string;
   keyword: string;
   params?: Record<string, unknown>;
+  /** Parsed JSON pointer of the failing instance (parent, for missing/extra keys). */
+  pointer: Pointer;
+  /** Offending property name for required / additionalProperties / unevaluatedProperties. */
+  key?: string;
 }
 
 export interface ValidationResult {
@@ -22,44 +22,6 @@ export interface ValidationResult {
   errors: ValidationError[];
   resolvedVersion: string;
   versionWarning?: string;
-}
-
-// Map apiVersion strings to their bundled schema.
-// For versions not in the map we fall back to the closest known schema.
-const SCHEMA_MAP: Record<string, unknown> = {
-  'v3.2.0': schemaV320,
-  'v3.1.0': schemaV310,
-  'v3.0.2': schemaV302,
-  'v3.0.1': schemaV302,   // closest available
-  'v3.0.0': schemaV300,
-  'v2.2.2': schemaV222,
-  'v2.2.1': schemaV222,
-  'v2.2.0': schemaV222,
-};
-
-const LATEST_VERSION = 'v3.2.0';
-
-function resolveSchema(apiVersion: string | undefined): {
-  schema: unknown;
-  resolvedVersion: string;
-  warning?: string;
-} {
-  if (!apiVersion) {
-    return {
-      schema: SCHEMA_MAP[LATEST_VERSION],
-      resolvedVersion: LATEST_VERSION,
-      warning: `No apiVersion found — validating against latest (${LATEST_VERSION}).`,
-    };
-  }
-  if (apiVersion in SCHEMA_MAP) {
-    return { schema: SCHEMA_MAP[apiVersion], resolvedVersion: apiVersion };
-  }
-  // Unknown version — use latest with warning
-  return {
-    schema: SCHEMA_MAP[LATEST_VERSION],
-    resolvedVersion: LATEST_VERSION,
-    warning: `Unknown apiVersion "${apiVersion}" — validating against latest (${LATEST_VERSION}).`,
-  };
 }
 
 // Build one Ajv2019 instance per schema version (cached).
@@ -86,6 +48,27 @@ function prettifyPath(instancePath: string): string {
     .replace(/\//g, '.');
 }
 
+export function parseInstancePath(instancePath: string): Pointer {
+  if (!instancePath) return [];
+  return instancePath.split('/').slice(1).map((seg) => {
+    const decoded = seg.replace(/~1/g, '/').replace(/~0/g, '~');
+    return /^\d+$/.test(decoded) ? Number(decoded) : decoded;
+  });
+}
+
+function offendingKey(keyword: string, params: Record<string, unknown> | undefined): string | undefined {
+  if (!params) return undefined;
+  if (keyword === 'required' && typeof params.missingProperty === 'string') return params.missingProperty;
+  if (keyword === 'additionalProperties' && typeof params.additionalProperty === 'string') {
+    return params.additionalProperty;
+  }
+  if (keyword === 'unevaluatedProperties') {
+    if (typeof params.unevaluatedProperty === 'string') return params.unevaluatedProperty;
+    if (typeof params.additionalProperty === 'string') return params.additionalProperty;
+  }
+  return undefined;
+}
+
 export function validateContract(data: unknown, apiVersion: string | undefined): ValidationResult {
   const { schema, resolvedVersion, warning } = resolveSchema(apiVersion);
   const { validate } = getValidator(resolvedVersion, schema);
@@ -94,12 +77,22 @@ export function validateContract(data: unknown, apiVersion: string | undefined):
 
   const errors: ValidationError[] = valid
     ? []
-    : (validate.errors ?? []).map((e) => ({
-        path: prettifyPath(e.instancePath),
-        message: e.message ?? 'Validation error',
-        keyword: e.keyword,
-        params: e.params as Record<string, unknown>,
-      }));
+    : (validate.errors ?? []).map((e) => {
+        const params = e.params as Record<string, unknown> | undefined;
+        const pointer = parseInstancePath(e.instancePath);
+        const key = offendingKey(e.keyword, params);
+        const path = key && (e.keyword === 'required' || e.keyword === 'additionalProperties' || e.keyword === 'unevaluatedProperties')
+          ? prettifyPath(e.instancePath ? `${e.instancePath}/${key}` : `/${key}`)
+          : prettifyPath(e.instancePath);
+        return {
+          path,
+          message: e.message ?? 'Validation error',
+          keyword: e.keyword,
+          params,
+          pointer,
+          key,
+        };
+      });
 
   return { valid, errors, resolvedVersion, versionWarning: warning };
 }
