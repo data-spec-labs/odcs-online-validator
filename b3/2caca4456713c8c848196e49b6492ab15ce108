@@ -1,0 +1,25 @@
+src/data/faq.ts
+  s_b495704cbfefc3::t_f24243ed9e97e3 1-47
+src/layouts/Base.astro
+  s_b495704cbfefc3::t_25ccd54a4f5157 2-3,8,12-13,15,41-46,48,66,72
+src/pages/index.astro
+  s_b495704cbfefc3::t_70a8825e3896c8 4
+  s_b495704cbfefc3::t_675e5e13d814c1 138
+  s_b495704cbfefc3::t_aa48acc9ca96e6 159,161,163,165,167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b32caca4456713c8c848196e49b6492ab15ce108",
+  "prompts": {},
+  "sessions": {
+    "s_b495704cbfefc3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "76f443db-ac46-4d94-a6c2-3debc0ccc69a",
+        "model": "auto-smart"
+      },
+      "human_author": "Rajat Goel <rajatgl17@gmail.com>"
+    }
+  }
+}
