@@ -126,7 +126,7 @@ function WorkbenchShell() {
         </div>
       )}
 
-      <div className="flex-1 min-h-[36rem]">
+      <div className="flex-1 min-h-[36rem] flex flex-col">
         {mode === 'validate' && <ValidateView />}
         {mode === 'edit' && (
           <Suspense fallback={<p className="text-sm text-slate-500">Loading editor…</p>}>
