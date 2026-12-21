@@ -1,0 +1,97 @@
+src/lib/pointer.ts
+  s_b495704cbfefc3::t_51d6caaae5d127 1-57
+src/components/preview/ContractPreview.tsx
+  s_b495704cbfefc3::t_352f20b520e93f 1-257
+src/components/preview/SchemaDiagram.tsx
+  s_b495704cbfefc3::t_5320587ba431f4 1-130
+src/components/ContractWorkbench.tsx
+  s_b495704cbfefc3::t_2afb20c39dfb74 2-149,159,161-180
+  s_b495704cbfefc3::t_1bc13524a21bac 1
+  s_b495704cbfefc3::t_1ce01dd2841e4a 150-158,160
+vitest.config.ts
+  s_b495704cbfefc3::t_dad04307835ca3 1-5,7-8
+  s_b495704cbfefc3::t_3a0b021b5cd45a 6
+src/lib/yamlPosition.ts
+  s_b495704cbfefc3::t_50430bc19147bd 1-47
+package.json
+  s_b495704cbfefc3::t_8caf71ff3a5f5e 22-23,26,38-39
+  s_b495704cbfefc3::t_9b3b00812bec96 13
+src/components/ContractEditor.tsx
+  s_b495704cbfefc3::t_6790aaf4cd0fa6 1,6,8,14,17-18,25-29,73-76,78-82,86-95,98-103,117-128,131-148,152,162
+src/lib/schemaMeta.ts
+  s_b495704cbfefc3::t_8fdea271ca501c 1-226
+src/components/ValidateView.tsx
+  s_b495704cbfefc3::t_1c63347f13f4b6 1-97
+src/lib/contractDoc.test.ts
+  s_b495704cbfefc3::t_a4b085f1dae0c5 1-69
+src/components/editor/fields.tsx
+  s_b495704cbfefc3::t_fb98395cc55c0c 1-373,375-379,381-407,409-414,416-418,420-463
+  s_b495704cbfefc3::t_c2cb7b0edda04f 408
+  s_b495704cbfefc3::t_282da1202a4136 415,419
+  s_b495704cbfefc3::t_2d2769220d48a7 374,380
+src/lib/schemaGraph.ts
+  s_b495704cbfefc3::t_5a33c9428eb6d3 1-130
+src/components/examples.ts
+  s_b495704cbfefc3::t_f846bac8bb1155 1-165
+src/styles/global.css
+  s_b495704cbfefc3::t_99ab75b813ebbb 2-20
+src/components/useContract.tsx
+  s_b495704cbfefc3::t_5dfe2951454a7c 1-220
+src/lib/contractDoc.ts
+  s_b495704cbfefc3::t_c5392ced08a07c 1-115
+src/lib/yamlPosition.test.ts
+  s_b495704cbfefc3::t_7ac9c4a6fa62b1 1-25
+src/components/editor/EditorLayout.tsx
+  s_b495704cbfefc3::t_0dacb1affaaa7c 1
+  s_b495704cbfefc3::t_44e5a3b777448f 2-34,36-202
+  s_b495704cbfefc3::t_f16580c6964313 35
+src/lib/errorIndex.ts
+  s_b495704cbfefc3::t_e79fb96b61dd01 1-49
+src/lib/errorIndex.test.ts
+  s_b495704cbfefc3::t_35b9f5c3ea4557 47-62
+  s_b495704cbfefc3::t_06a9667db9e924 2-3
+  s_b495704cbfefc3::t_ef32499966a145 1,4-46,63-74
+src/lib/schemaMeta.test.ts
+  s_b495704cbfefc3::t_f7dff3041627d8 1-53
+src/layouts/Base.astro
+  s_b495704cbfefc3::t_a25c598d3864b4 29-30
+  s_b495704cbfefc3::t_4fe7de60abf487 75
+  s_b495704cbfefc3::t_8a6979b2a567c6 94-109
+src/pages/index.astro
+  s_b495704cbfefc3::t_6cb537b236374f 3
+  s_b495704cbfefc3::t_5ed7bc3ca159b0 63
+  s_b495704cbfefc3::t_1e5ca723d76156 76
+  s_b495704cbfefc3::t_f2baa06b241235 156-164
+  s_b495704cbfefc3::t_c79f5553105906 15
+src/lib/schemaBundle.ts
+  s_b495704cbfefc3::t_340aaf122b5a24 1-43
+src/components/editor/sections.tsx
+  s_b495704cbfefc3::t_c5b13e8802d6f5 658
+  s_b495704cbfefc3::t_66034575b80bd8 1
+  s_b495704cbfefc3::t_81eb38cf549d15 535
+  s_b495704cbfefc3::t_a9f8a1e7374f72 30
+  s_b495704cbfefc3::t_53163393abe8c0 2-29,31-534,536-554,556-657,659-887
+  s_b495704cbfefc3::t_230a1bc9a4cd76 555
+src/components/ResultsPanel.tsx
+  s_b495704cbfefc3::t_c15b1f44379556 1-136
+README.md
+  s_b495704cbfefc3::t_52d1d272777112 19-21
+src/lib/validate.ts
+  s_b495704cbfefc3::t_f7438750c53aad 6-7,14-17,51-71,80-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "084d1b3d424aba545470cfa5c5cd9d1d5275b143",
+  "prompts": {},
+  "sessions": {
+    "s_b495704cbfefc3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "76f443db-ac46-4d94-a6c2-3debc0ccc69a",
+        "model": "auto-smart"
+      },
+      "human_author": "Rajat Goel <rajatgl17@gmail.com>"
+    }
+  }
+}
