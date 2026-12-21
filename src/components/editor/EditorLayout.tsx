@@ -139,7 +139,7 @@ export default function EditorLayout() {
       style={{ '--yaml-width': `${yamlWidth}px` } as CSSProperties}
       className={`grid grid-cols-1 gap-3 xl:items-start ${showYaml ? 'xl:grid-cols-[13rem_minmax(0,1fr)_auto_var(--yaml-width)]' : 'xl:grid-cols-[13rem_minmax(0,1fr)]'}`}
     >
-      <nav className="flex xl:flex-col gap-1 overflow-x-auto xl:overflow-visible xl:sticky xl:top-24" aria-label="Contract sections">
+      <nav className="flex xl:flex-col gap-1 overflow-x-auto xl:overflow-visible xl:sticky xl:top-4" aria-label="Contract sections">
         {visible.map((item) => {
           const count = errorIndex.countForSection(item.id);
           const selected = item.id === active;
@@ -181,7 +181,7 @@ export default function EditorLayout() {
         <>
           <ResizeHandle
             label="Resize contract text width"
-            className="hidden xl:flex xl:sticky xl:top-24 xl:h-[36rem] -mx-1.5"
+            className="hidden xl:flex xl:sticky xl:top-4 xl:h-[36rem] -mx-1.5"
             onDragStart={() => yamlWidth}
             onDrag={(startWidth, deltaX) => setYamlWidth(clampYamlWidth(startWidth - deltaX))}
             onReset={() => setYamlWidth(DEFAULT_YAML_WIDTH)}
@@ -211,7 +211,7 @@ function YamlPane({
   }, [activePointer, input, format]);
 
   return (
-    <aside className="xl:sticky xl:top-24 h-80 xl:h-[36rem] min-h-0">
+    <aside className="xl:sticky xl:top-4 h-80 xl:h-[36rem] min-h-0">
       <p className="text-xs font-semibold text-slate-500 mb-1">Contract text</p>
       <ContractEditor ref={ref} value={input} onChange={() => {}} format={format} readOnly className="h-[calc(100%-1.25rem)]" />
     </aside>

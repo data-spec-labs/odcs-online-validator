@@ -22,6 +22,15 @@ function WorkbenchShell() {
   } = useContract();
   const fileRef = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.headerHidden = headerHidden ? 'true' : 'false';
+  }, [headerHidden]);
+
+  const hideHeader = () => {
+    if (!headerHidden) setHeaderHidden(true);
+  };
 
   const status = !input.trim()
     ? { label: 'No contract', tone: 'slate' as const }
@@ -71,7 +80,10 @@ function WorkbenchShell() {
               role="tab"
               aria-selected={mode === item}
               className={`px-3 py-1.5 text-sm rounded-md capitalize ${mode === item ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-50'}`}
-              onClick={() => navigate(item)}
+              onClick={() => {
+                hideHeader();
+                navigate(item);
+              }}
             >
               {item === 'validate' ? 'Validate' : item === 'edit' ? 'Edit' : 'Preview'}
             </button>
@@ -104,6 +116,15 @@ function WorkbenchShell() {
         <button type="button" className={toolBtn} disabled={!input} onClick={download}>Download</button>
         <button type="button" className={toolBtn} disabled={!input} onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
         <button type="button" className={toolBtn} disabled={!input} onClick={clear}>Clear</button>
+        <button
+          type="button"
+          className={toolBtn}
+          onClick={() => setHeaderHidden((hidden) => !hidden)}
+          title={headerHidden ? 'Show header' : 'Hide header'}
+          aria-label={headerHidden ? 'Show header' : 'Hide header'}
+        >
+          {headerHidden ? 'Show header' : 'Hide header'}
+        </button>
       </div>
 
       {errorsOpen && (
@@ -126,7 +147,11 @@ function WorkbenchShell() {
         </div>
       )}
 
-      <div className="flex-1 min-h-[36rem] flex flex-col">
+      <div
+        className="flex-1 min-h-[36rem] flex flex-col"
+        onPointerDown={hideHeader}
+        onFocus={hideHeader}
+      >
         {mode === 'validate' && <ValidateView />}
         {mode === 'edit' && (
           <Suspense fallback={<p className="text-sm text-slate-500">Loading editor…</p>}>
