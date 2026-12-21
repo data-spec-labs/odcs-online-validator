@@ -1,0 +1,19 @@
+src/components/ContractWorkbench.tsx
+  s_1d72f579c5f1ae::t_91d2b3b6a7fcd3 129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d37a13458395cde0d596a84e5b1d89586c4bff05",
+  "prompts": {},
+  "sessions": {
+    "s_1d72f579c5f1ae": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c32b1eb2-c3e8-4908-8bfc-555891b14c43",
+        "model": "auto-smart"
+      },
+      "human_author": "Rajat Goel <rajatgl17@gmail.com>"
+    }
+  }
+}
