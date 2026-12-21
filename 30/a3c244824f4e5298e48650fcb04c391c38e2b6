@@ -1,0 +1,19 @@
+src/components/ValidateView.tsx
+  s_1d72f579c5f1ae::t_13443ab8547204 71,88-90,118-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30a3c244824f4e5298e48650fcb04c391c38e2b6",
+  "prompts": {},
+  "sessions": {
+    "s_1d72f579c5f1ae": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c32b1eb2-c3e8-4908-8bfc-555891b14c43",
+        "model": "auto-smart"
+      },
+      "human_author": "Rajat Goel <rajatgl17@gmail.com>"
+    }
+  }
+}
