@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactElement } from 'react';
 import { blankContract } from '../examples';
 import ContractEditor, { type ContractEditorHandle } from '../ContractEditor';
+import ResizeHandle from '../ResizeHandle';
 import { useContract } from '../useContract';
 import { getAt } from '../../lib/pointer';
 import { rangeForPointer } from '../../lib/yamlPosition';
@@ -46,13 +47,25 @@ const FORMS: Record<string, () => ReactElement> = {
   custom: CustomSection,
 };
 
+const DEFAULT_YAML_WIDTH = 352;
+const MIN_YAML_WIDTH = 220;
+const MAX_YAML_WIDTH = 720;
+
 export default function EditorLayout() {
   const {
     input, data, parseError, legacy, meta, navigate, loadText, section,
     errorIndex, pendingPointer, setPendingPointer, format, activePointer,
   } = useContract();
   const [showYaml, setShowYaml] = useState(true);
+  const [yamlWidth, setYamlWidth] = useState(DEFAULT_YAML_WIDTH);
+  const layoutRef = useRef<HTMLDivElement>(null);
   const sectionId = section.split('/')[0] || 'fundamentals';
+
+  const clampYamlWidth = (value: number) => {
+    const containerWidth = layoutRef.current?.getBoundingClientRect().width;
+    const max = containerWidth ? Math.min(MAX_YAML_WIDTH, Math.max(MIN_YAML_WIDTH, containerWidth * 0.55)) : MAX_YAML_WIDTH;
+    return Math.min(max, Math.max(MIN_YAML_WIDTH, value));
+  };
 
   useEffect(() => {
     if (!pendingPointer) return;
@@ -121,7 +134,11 @@ export default function EditorLayout() {
   );
 
   return (
-    <div className={`grid grid-cols-1 gap-3 xl:items-start ${showYaml ? 'xl:grid-cols-[13rem_minmax(0,1fr)_22rem]' : 'xl:grid-cols-[13rem_minmax(0,1fr)]'}`}>
+    <div
+      ref={layoutRef}
+      style={{ '--yaml-width': `${yamlWidth}px` } as CSSProperties}
+      className={`grid grid-cols-1 gap-3 xl:items-start ${showYaml ? 'xl:grid-cols-[13rem_minmax(0,1fr)_auto_var(--yaml-width)]' : 'xl:grid-cols-[13rem_minmax(0,1fr)]'}`}
+    >
       <nav className="flex xl:flex-col gap-1 overflow-x-auto xl:overflow-visible xl:sticky xl:top-24" aria-label="Contract sections">
         {visible.map((item) => {
           const count = errorIndex.countForSection(item.id);
@@ -161,7 +178,17 @@ export default function EditorLayout() {
       </div>
 
       {showYaml && (
-        <YamlPane input={input} format={format} activePointer={activePointer} />
+        <>
+          <ResizeHandle
+            label="Resize contract text width"
+            className="hidden xl:flex xl:sticky xl:top-24 xl:h-[36rem] -mx-1.5"
+            onDragStart={() => yamlWidth}
+            onDrag={(startWidth, deltaX) => setYamlWidth(clampYamlWidth(startWidth - deltaX))}
+            onReset={() => setYamlWidth(DEFAULT_YAML_WIDTH)}
+            onStep={(dir) => setYamlWidth((w) => clampYamlWidth(w - dir * 24))}
+          />
+          <YamlPane input={input} format={format} activePointer={activePointer} />
+        </>
       )}
     </div>
   );

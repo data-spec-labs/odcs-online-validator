@@ -1,10 +1,19 @@
-import { useMemo } from 'react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { repairYamlWhitespace } from '../lib/yamlRepair';
 import { effectivePointer } from '../lib/errorIndex';
 import { rangeForPointer } from '../lib/yamlPosition';
 import ContractEditor, { type LintMark } from './ContractEditor';
+import ResizeHandle from './ResizeHandle';
 import ResultsPanel, { type UIState } from './ResultsPanel';
 import { useContract } from './useContract';
+
+const DEFAULT_CONTRACT_PCT = 60;
+const MIN_CONTRACT_PCT = 25;
+const MAX_CONTRACT_PCT = 80;
+
+function clampPct(value: number) {
+  return Math.min(MAX_CONTRACT_PCT, Math.max(MIN_CONTRACT_PCT, value));
+}
 
 export default function ValidateView() {
   const {
@@ -47,11 +56,18 @@ export default function ValidateView() {
     setInput(text);
   };
 
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [contractPct, setContractPct] = useState(DEFAULT_CONTRACT_PCT);
+
   const panelHeight = 'h-72 md:h-full md:min-h-[12rem]';
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-3 md:gap-4 flex-1 min-h-0 md:items-stretch h-full">
-      <div className="flex flex-col gap-2 min-h-0 md:h-full">
+    <div
+      ref={containerRef}
+      style={{ '--contract-pct': `${contractPct}%` } as CSSProperties}
+      className="grid grid-cols-1 md:grid-cols-[var(--contract-pct)_auto_minmax(0,1fr)] gap-3 md:gap-0 flex-1 min-h-0 md:items-stretch h-full"
+    >
+      <div className="flex flex-col gap-2 min-h-0 min-w-0 md:h-full">
         <div className="flex items-center gap-2 shrink-0">
           <span className="text-sm font-semibold text-slate-700">Your Contract</span>
           {badgeFormat !== 'unknown' && (
@@ -86,7 +102,19 @@ export default function ValidateView() {
           Auto-validates · Cmd/Ctrl+Enter
         </p>
       </div>
-      <div className="flex flex-col gap-2 min-h-0 md:h-full">
+      <ResizeHandle
+        label="Resize contract editor width"
+        className="hidden md:flex"
+        onDragStart={() => contractPct}
+        onDrag={(startPct, deltaX) => {
+          const width = containerRef.current?.getBoundingClientRect().width;
+          if (!width) return;
+          setContractPct(clampPct(startPct + (deltaX / width) * 100));
+        }}
+        onReset={() => setContractPct(DEFAULT_CONTRACT_PCT)}
+        onStep={(dir) => setContractPct((pct) => clampPct(pct + dir * 2))}
+      />
+      <div className="flex flex-col gap-2 min-h-0 min-w-0 md:h-full">
         <span className="text-sm font-semibold text-slate-700 shrink-0">Validation Results</span>
         <div className={`flex-1 min-h-0 ${panelHeight}`}>
           <ResultsPanel state={uiState} onFixYamlWhitespace={handleFixYamlWhitespace} />
