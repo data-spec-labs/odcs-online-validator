@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Validator from '../components/Validator';
+import ContractWorkbench from '../components/ContractWorkbench';
 import '../styles/global.css';
 ---
 
@@ -12,7 +12,7 @@ import '../styles/global.css';
         <img src="/dsl_logo.png" alt="Data Spec Labs" class="h-11 lg:h-14 w-auto shrink-0" width="250" height="125" />
         <div class="min-w-0">
           <h1 class="font-bold text-slate-900 text-base lg:text-lg leading-snug truncate">ODCS Validator</h1>
-          <p class="hidden lg:block text-sm text-slate-500 leading-snug mt-0.5 truncate">Paste YAML or JSON • In-browser • No data leaves your machine</p>
+          <p class="hidden lg:block text-sm text-slate-500 leading-snug mt-0.5 truncate">Validate, edit, and preview ODCS contracts in your browser</p>
         </div>
       </div>
       <nav class="flex items-center gap-2 shrink-0" aria-label="Related tools">
@@ -60,7 +60,7 @@ import '../styles/global.css';
     <!-- Mobile-only intro (desktop: tagline is in header) -->
     <section class="lg:hidden px-4 sm:px-6 pt-5 pb-2">
       <p class="text-sm text-slate-600 leading-snug">
-        Validate Open Data Contract Standard contracts instantly. Paste YAML or JSON below.
+        Validate, visually edit, and preview Open Data Contract Standard contracts. Everything stays in your browser.
       </p>
       <div class="mt-2 flex flex-wrap gap-1.5">
         {['v3.2.0', 'v3.1.0', 'v3.0.2', 'v2.2.2'].map((v) => (
@@ -73,7 +73,7 @@ import '../styles/global.css';
 
     <!-- ── Validator ─────────────────────────────────────────────────── -->
     <section id="validator" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 lg:py-3 lg:min-h-[calc(100dvh-5rem)] lg:flex lg:flex-col">
-      <Validator client:load />
+      <ContractWorkbench client:load />
     </section>
 
     <!-- ── Supported versions ────────────────────────────────────────── -->
@@ -153,7 +153,15 @@ import '../styles/global.css';
           },
           {
             q: 'Is my contract data sent to a server?',
-            a: 'No. All validation runs entirely in your browser. The ODCS JSON Schemas are bundled with the page. Your contract text never leaves your machine and no data is stored or logged.'
+            a: 'Validation runs entirely in your browser. The contract is not uploaded. A draft may be kept in this browser’s local storage so a refresh does not discard it. Clear removes that draft. The validator does not log the contract.'
+          },
+          {
+            q: 'Can I edit a contract without writing YAML?',
+            a: 'Yes. Switch to Edit to change fundamentals, description, schema, quality, servers, team, roles, SLA, support, pricing, and custom properties in forms. The YAML or JSON text stays the source of truth, and validation keeps running. Visual editing supports ODCS v3. v2.2 contracts stay in the text editor.'
+          },
+          {
+            q: 'Can I preview a contract before sharing it?',
+            a: 'Preview shows a read-only document: identity, description, schema tables, quality, servers, SLA, team, roles, support, and pricing. For v3.1 and later, a schema diagram draws foreign-key relationships. You can print that view to PDF. Sections with validation errors are marked.'
           },
           {
             q: 'The validator shows a version warning. What does that mean?',

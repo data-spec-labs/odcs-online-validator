@@ -26,6 +26,8 @@ const webAppJsonLd = {
     'Support for ODCS v3.2.0, v3.1.0, v3.0.2, v3.0.0, v2.2.2',
     'Instant error highlighting with field paths',
     'Multiple example contracts to try',
+    'Visual editing of ODCS v3 contracts',
+    'Read-only contract preview and schema diagram',
   ],
 };
 
@@ -70,7 +72,7 @@ const faqJsonLd = {
       name: 'Is my contract data sent to a server?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. All validation runs entirely in your browser. The ODCS JSON Schemas are bundled with the page. Your contract text never leaves your machine and no data is stored or logged.',
+        text: 'Validation runs entirely in your browser. The contract is not uploaded. A draft may be kept in this browser’s local storage so a refresh does not discard it. Clear removes that draft. The validator does not log the contract.',
       },
     },
     {
@@ -87,6 +89,22 @@ const faqJsonLd = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'apiVersion is the ODCS standard version — it identifies which version of the specification your contract follows (e.g. v3.2.0). version is the contract\'s own semver version, tracking how the contract itself has changed over time (e.g. 1.3.0). They are completely independent fields.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I edit a contract without writing YAML?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Switch to Edit to change fundamentals, description, schema, quality, servers, team, roles, SLA, support, pricing, and custom properties in forms. The YAML or JSON text stays the source of truth, and validation keeps running. Visual editing supports ODCS v3. v2.2 contracts stay in the text editor.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I preview a contract before sharing it?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Preview shows a read-only document: identity, description, schema tables, quality, servers, SLA, team, roles, support, and pricing. For v3.1 and later, a schema diagram draws foreign-key relationships. You can print that view to PDF. Sections with validation errors are marked.',
       },
     },
     {
