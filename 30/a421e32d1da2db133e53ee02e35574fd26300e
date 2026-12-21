@@ -1,0 +1,22 @@
+src/components/ContractEditor.tsx
+  s_1d72f579c5f1ae::t_e50da6ca8818e5 33,38,41-42,61-64,66-67,70-71
+  s_1d72f579c5f1ae::t_2952c82bcfa092 134-135,137,141
+  s_1d72f579c5f1ae::t_3bf979f767d9b3 5,9-10
+  s_1d72f579c5f1ae::t_0e7af7adaeb568 34-37,39-40,65,68-69,90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30a421e32d1da2db133e53ee02e35574fd26300e",
+  "prompts": {},
+  "sessions": {
+    "s_1d72f579c5f1ae": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c32b1eb2-c3e8-4908-8bfc-555891b14c43",
+        "model": "auto-smart"
+      },
+      "human_author": "Rajat Goel <rajatgl17@gmail.com>"
+    }
+  }
+}
