@@ -2,11 +2,12 @@ import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'rea
 import CodeMirror, { type ReactCodeMirrorRef } from '@uiw/react-codemirror';
 import { json } from '@codemirror/lang-json';
 import { yaml } from '@codemirror/lang-yaml';
-import { foldGutter, foldKeymap } from '@codemirror/language';
+import { bracketMatching, foldGutter, foldKeymap, HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { forceLinting, lintGutter, linter, type Diagnostic } from '@codemirror/lint';
 import { defaultKeymap, indentWithTab } from '@codemirror/commands';
 import { EditorState } from '@codemirror/state';
-import { EditorView, keymap, lineNumbers, placeholder } from '@codemirror/view';
+import { EditorView, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers, placeholder } from '@codemirror/view';
+import { tags as t } from '@lezer/highlight';
 import type { ContractFormat } from '../lib/parse';
 
 export type ContractEditorHandle = {
@@ -29,6 +30,16 @@ type ContractEditorProps = {
   onPasteDocument?: (text: string) => void;
 };
 
+const contractHighlightStyle = HighlightStyle.define([
+  { tag: [t.propertyName, t.attributeName, t.definition(t.propertyName)], color: '#4338ca', fontWeight: '500' },
+  { tag: [t.string, t.special(t.string)], color: '#047857' },
+  { tag: [t.number, t.integer, t.float], color: '#b45309' },
+  { tag: [t.bool, t.null, t.atom, t.keyword], color: '#7c3aed', fontWeight: '500' },
+  { tag: [t.comment, t.lineComment, t.blockComment], color: '#64748b', fontStyle: 'italic' },
+  { tag: [t.punctuation, t.separator, t.brace, t.squareBracket, t.operator], color: '#64748b' },
+  { tag: [t.labelName, t.typeName, t.meta], color: '#0369a1' },
+]);
+
 const editorTheme = EditorView.theme({
   '&': {
     height: '100%',
@@ -46,6 +57,17 @@ const editorTheme = EditorView.theme({
     padding: '0.75rem 0',
     color: '#0f172a',
     caretColor: '#4f46e5',
+  },
+  '.cm-line': {
+    padding: '0 0.75rem',
+  },
+  '.cm-activeLine': {
+    backgroundColor: '#f8fafc',
+  },
+  '&.cm-focused .cm-matchingBracket': {
+    backgroundColor: '#e0e7ff',
+    color: '#3730a3',
+    borderRadius: '2px',
   },
   '.cm-gutters': {
     backgroundColor: '#f1f5f9',
@@ -65,7 +87,7 @@ const editorTheme = EditorView.theme({
     color: '#4f46e5',
   },
   '.cm-placeholder': {
-    color: '#475569',
+    color: '#94a3b8',
   },
 });
 
@@ -109,10 +131,14 @@ const ContractEditor = forwardRef<ContractEditorHandle, ContractEditorProps>(
 
       const exts = [
         lineNumbers(),
+        highlightActiveLineGutter(),
+        highlightActiveLine(),
         foldGutter(),
+        bracketMatching(),
         EditorView.lineWrapping,
         keymap.of([...defaultKeymap, ...foldKeymap, indentWithTab]),
         lang,
+        syntaxHighlighting(contractHighlightStyle),
         editorTheme,
         EditorView.domEventHandlers({
           paste(event, view) {
