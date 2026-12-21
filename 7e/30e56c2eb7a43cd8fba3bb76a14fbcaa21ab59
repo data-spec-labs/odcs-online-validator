@@ -1,0 +1,21 @@
+package.json
+  s_1d72f579c5f1ae::t_896871aecddf53 7
+.github/workflows/build.yml
+  s_1d72f579c5f1ae::t_ad486a256fd120 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7e30e56c2eb7a43cd8fba3bb76a14fbcaa21ab59",
+  "prompts": {},
+  "sessions": {
+    "s_1d72f579c5f1ae": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c32b1eb2-c3e8-4908-8bfc-555891b14c43",
+        "model": "auto-smart"
+      },
+      "human_author": "Rajat Goel <rajatgl17@gmail.com>"
+    }
+  }
+}
